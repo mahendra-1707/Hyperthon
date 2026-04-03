@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Autonomous Agent Pipeline</title>
+    <meta name="description" content="A Multi-Agent Problem Solver demonstrating autonomous AI agent workflow.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <!-- Background Elements -->
+    <div class="blob shape-1"></div>
+    <div class="blob shape-2"></div>
+    <div class="blob shape-3"></div>
+
+    <div class="app-container glass-panel">
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <div class="logo-orb"></div>
+                <div>
+                    <h2 class="sidebar-title">NeuroSync</h2>
+                    <p class="sidebar-desc">Agentic Problem Solver</p>
+                </div>
+            </div>
+            
+            <div class="memory-section">
+                <h3>Session Memory</h3>
+                <ul id="history-list" class="history-list">
+                    <!-- History items will populate here -->
+                    <li class="empty-history">No past queries in this session.</li>
+                </ul>
+            </div>
+            
+            <div class="sidebar-footer">
+                <div class="status-indicator">
+                    <span class="pulse-dot"></span> System Online
+                </div>
+            </div>
+        </aside>
+
+        <main class="main-content">
+            <header class="header">
+                <div class="title-wrapper">
+                    <h1>Autonomous Pipeline</h1>
+                    <p class="subtitle">Enter a complex task, and watch the multi-agent system plan, execute, and refine it.</p>
+                </div>
+            </header>
+
+            <section class="input-section">
+                <form id="task-form" class="task-form">
+                    <div class="input-wrapper">
+                        <input type="text" id="problem-input" placeholder="e.g. Create a business model for an AI cafe..." required autocomplete="off">
+                        <button type="submit" id="run-btn" class="glow-btn">
+                            <span class="btn-text">Initialize Agents</span>
+                            <span class="btn-loader hidden"></span>
+                        </button>
+                    </div>
+                </form>
+            </section>
+
+            <section class="pipeline-section scroll-container hidden" id="pipeline-container">
+                <div class="pipeline-nodes">
+                    <!-- Planner Agent Card -->
+                    <div class="agent-card" id="agent-planner">
+                        <div class="agent-header">
+                            <div class="agent-title-group">
+                                <div class="agent-icon planner-icon"></div>
+                                <h3>Planner Agent</h3>
+                            </div>
+                            <span class="status-badge" id="badge-planner">Waiting</span>
+                        </div>
+                        <div class="terminal-window">
+                            <div class="terminal-header">
+                                <span class="dot red"></span>
+                                <span class="dot yellow"></span>
+                                <span class="dot green"></span>
+                                <div class="terminal-title">neurosync ~ planner</div>
+                            </div>
+                            <div class="terminal-body" id="term-planner">
+                                <span class="dim">Awaiting task initialization...</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="connector" id="conn-1">
+                        <div class="flow-line"></div>
+                    </div>
+
+                    <!-- Executor Agent Card -->
+                    <div class="agent-card" id="agent-executor">
+                        <div class="agent-header">
+                            <div class="agent-title-group">
+                                <div class="agent-icon executor-icon"></div>
+                                <h3>Executor Agent</h3>
+                            </div>
+                            <span class="status-badge" id="badge-executor">Waiting</span>
+                        </div>
+                        <div class="terminal-window">
+                            <div class="terminal-header">
+                                <span class="dot red"></span>
+                                <span class="dot yellow"></span>
+                                <span class="dot green"></span>
+                                <div class="terminal-title">neurosync ~ executor</div>
+                            </div>
+                            <div class="terminal-body" id="term-executor">
+                                <span class="dim">Awaiting plan...</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="connector" id="conn-2">
+                        <div class="flow-line"></div>
+                    </div>
+
+                    <!-- Critic Agent Card -->
+                    <div class="agent-card" id="agent-critic">
+                        <div class="agent-header">
+                            <div class="agent-title-group">
+                                <div class="agent-icon critic-icon"></div>
+                                <h3>Critic Agent</h3>
+                            </div>
+                            <span class="status-badge" id="badge-critic">Waiting</span>
+                        </div>
+                        <div class="terminal-window">
+                            <div class="terminal-header">
+                                <span class="dot red"></span>
+                                <span class="dot yellow"></span>
+                                <span class="dot green"></span>
+                                <div class="terminal-title">neurosync ~ critic</div>
+                            </div>
+                            <div class="terminal-body" id="term-critic">
+                                <span class="dim">Awaiting draft execution...</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="connector final-conn" id="conn-3">
+                        <div class="flow-line"></div>
+                    </div>
+
+                    <!-- Final Output Container -->
+                    <div class="final-output-card hidden" id="agent-final">
+                        <div class="glow-border"></div>
+                        <div class="content-wrap">
+                            <div class="final-header">
+                                <div class="success-icon">✓</div>
+                                <h2>Final Synthesized Output</h2>
+                            </div>
+                            <div class="terminal-window success-term">
+                                <div class="terminal-body highlight-text" id="term-final">
+                                    <span class="dim">System standing by.</span>
+                                </div>
+                            </div>
+                            
+                            <div id="plan-table-container" class="table-container hidden">
+                                <h3>Structured Plan</h3>
+                                <div class="table-scroll-wrapper">
+                                    <table id="plan-table" class="glass-table">
+                                        <thead>
+                                            <tr>
+                                                <th>Phase</th>
+                                                <th>Action Item</th>
+                                                <th>Expected Outcome</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody id="plan-table-body">
+                                            <!-- Dynamically populated -->
+                                        </tbody>
+                                    </table>
+                                </div>
+                                <div class="btn-group">
+                                    <button id="download-csv-btn" class="glow-btn download-btn">
+                                        <span class="btn-text">Download CSV</span>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="js/main.js"></script>
+</body>
+</html>
